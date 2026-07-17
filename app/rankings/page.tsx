@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ExternalLink, PageHero } from "../components";
+import { rankings } from "../data";
+
+export const metadata: Metadata = { title: "AI 排行榜", description: "分维度查看综合能力、真人偏好、编程智能体和视频生成排行榜，附日期与方法说明。" };
+export default function RankingsPage() { return <><PageHero index="03" eyebrow="RANKING ROOM" title="先问“比什么”，再看“谁第一”。" intro="这里不做唯一总榜。每张表只回答一个问题，保留原始指标、来源日期和阅读限制。" aside="不同榜单的分数不能直接加总；同名产品换了模型或设置，成绩也会变化。" /><section className="page-section ranking-grid">{rankings.map((board, bi) => <article className="ranking-board" key={board.id}><header><div><span>BOARD 0{bi + 1}</span><h2>{board.title}</h2></div><time>{board.date}</time></header><p>{board.note}</p><div className="metric-label"><span>{board.metric}</span><b>越高越好</b></div><ol>{board.rows.map((row, index) => <li key={row.name}><em>{String(index + 1).padStart(2, "0")}</em><div><strong>{row.name}</strong><small>{row.maker}</small><i><b style={{ width: `${row.width}%` }} /></i></div><span>{row.score}</span></li>)}</ol><ExternalLink href={board.sourceUrl}>来源：{board.source}</ExternalLink></article>)}</section><section className="page-section ranking-rules"><h2>三条看榜规则</h2><div><article><b>01</b><h3>看任务</h3><p>写代码、写文案和做视频是不同比赛，别用一张表包打天下。</p></article><article><b>02</b><h3>看日期</h3><p>模型更新非常快，超过几个月的榜单更适合看趋势而不是做采购决定。</p></article><article><b>03</b><h3>做自己的小测</h3><p>准备 10—30 个真实任务，隐藏品牌比较输出，通常比追单一总分更可靠。</p></article></div><Link className="primary-link" href="/methodology">阅读完整方法与来源 →</Link></section></>; }

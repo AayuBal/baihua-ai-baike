@@ -1,0 +1,13 @@
+import type { MetadataRoute } from "next";
+import { careers, models, terms } from "./data";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = "https://baihua-ai-baike.sites.openai.com";
+  const staticRoutes = ["", "/baike", "/models", "/rankings", "/tools", "/careers", "/roadmaps", "/methodology"];
+  return [
+    ...staticRoutes.map((route) => ({ url: `${base}${route}`, lastModified: new Date("2026-07-17"), changeFrequency: "monthly" as const })),
+    ...terms.map((item) => ({ url: `${base}/baike/${item.slug}`, lastModified: new Date("2026-07-17"), changeFrequency: "yearly" as const })),
+    ...models.map((item) => ({ url: `${base}/models/${item.slug}`, lastModified: new Date("2026-07-17"), changeFrequency: "monthly" as const })),
+    ...careers.map((item) => ({ url: `${base}/careers/${item.slug}`, lastModified: new Date("2026-07-17"), changeFrequency: "monthly" as const })),
+  ];
+}
