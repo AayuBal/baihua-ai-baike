@@ -5,7 +5,7 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "baihua-ai-baike.sites.openai.com";
+  const host = requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "baihua-ai-baike.zzp1817242148.chatgpt.site";
   const protocol = requestHeaders.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const description = "把 AI 黑话翻译成人话，把兴趣变成职业路线。查术语、比模型、选工具、找 AI 新职业。";

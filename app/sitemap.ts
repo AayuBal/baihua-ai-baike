@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { careers, models, terms } from "./data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://baihua-ai-baike.sites.openai.com";
+  const base = "https://baihua-ai-baike.zzp1817242148.chatgpt.site";
   const staticRoutes = ["", "/baike", "/models", "/rankings", "/tools", "/careers", "/roadmaps", "/methodology"];
   return [
     ...staticRoutes.map((route) => ({ url: `${base}${route}`, lastModified: new Date("2026-07-17"), changeFrequency: "monthly" as const })),
