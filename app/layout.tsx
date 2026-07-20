@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { SiteFooter, SiteHeader } from "./components";
+import { SiteFooter } from "./components";
+import { SiteShell } from "./site-shell";
 import "./globals.css";
+import "./knowledge-base.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -15,19 +17,18 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     applicationName: "白话 AI 小百科",
     keywords: ["AI百科", "人工智能", "大模型", "Token", "Prompt", "智能体", "MCP", "AI职业", "AIGC"],
-    openGraph: { type: "website", locale: "zh_CN", siteName: "白话 AI 小百科", title: "白话 AI 小百科", description, images: [{ url: `${origin}/og.png`, width: 1731, height: 909, alt: "白话 AI 小百科：模型、工具与职业" }] },
+    openGraph: { type: "website", locale: "zh_CN", siteName: "白话 AI 小百科", title: "白话 AI 小百科", description, images: [{ url: `${origin}/og.png`, width: 1734, height: 907, alt: "白话 AI 小百科：把 AI 黑话翻译成人话" }] },
     twitter: { card: "summary_large_image", title: "白话 AI 小百科", description, images: [`${origin}/og.png`] },
   };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("ai-baike-theme-v1");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}` }} /></head>
       <body>
         <a className="skip-link" href="#main">跳到正文</a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteShell footer={<SiteFooter />}><main id="main">{children}</main></SiteShell>
       </body>
     </html>
   );

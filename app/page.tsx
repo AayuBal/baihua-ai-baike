@@ -16,15 +16,16 @@ export default function Home() {
           <p>这里不把术语越讲越玄。我们用生活里的比方，带你查清一个词、选对一个工具，再把学到的东西做成作品。</p>
           <GlobalSearch terms={terms} models={models} tools={tools} careers={careers} />
         </div>
-        <aside className="hero-poster">
-          <div className="poster-top"><span>AI<br />FIELD<br />GUIDE</span><b>白话版</b></div>
-          <div className="poster-diagram">
-            <div className="orbit orbit-one"><span>模型</span></div>
-            <div className="orbit orbit-two"><span>工具</span></div>
-            <div className="orbit orbit-three"><span>职业</span></div>
-            <strong>从“会问”<br />到“会做”</strong>
-          </div>
-          <p>60+ 词条 · 20 个模型<br />15 个工具 · 12 个岗位</p>
+        <aside className="hero-overview">
+          <div><span>知识库概览</span><small>持续更新 · 免费查阅</small></div>
+          <dl>
+            <div><dt>{terms.length}</dt><dd>AI 词条</dd></div>
+            <div><dt>{models.length}</dt><dd>模型产品</dd></div>
+            <div><dt>{tools.length}</dt><dd>实用工具</dd></div>
+            <div><dt>{careers.length}</dt><dd>职业方向</dd></div>
+          </dl>
+          <section><span>推荐起点</span><h2>第一次来？先用 10 分钟建立 AI 全景图。</h2><p>不用从论文开始。先听懂常见词，再选一个真实任务动手做。</p><Link href="/roadmaps#ai-literacy">打开 AI 通识路线 →</Link></section>
+          <footer><span>01 查一个词</span><span>02 选一个 AI</span><span>03 做一个作品</span></footer>
         </aside>
       </section>
 

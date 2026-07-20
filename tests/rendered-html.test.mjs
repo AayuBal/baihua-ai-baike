@@ -25,5 +25,17 @@ test("renders representative detail pages", async () => {
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /返回(百科索引|模型地图|职业地图)/);
+    assert.match(html, /本页内容/);
   }
+});
+
+test("renders the knowledge-base shell and theme bootstrap", async () => {
+  const response = await render("/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /ai-baike-theme-v1/);
+  assert.match(html, /AI KNOWLEDGE BASE/);
+  assert.match(html, /aria-label="打开导航菜单"/);
+  assert.match(html, /aria-pressed="false"/);
+  assert.match(html, /href="\/(baike|models|rankings|tools|careers|roadmaps)"/);
 });

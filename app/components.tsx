@@ -1,29 +1,5 @@
 import Link from "next/link";
 
-const navigation = [
-  ["百科", "/baike"],
-  ["模型", "/models"],
-  ["榜单", "/rankings"],
-  ["工具", "/tools"],
-  ["职业", "/careers"],
-  ["路线", "/roadmaps"],
-];
-
-export function SiteHeader() {
-  return (
-    <header className="site-header">
-      <Link href="/" className="brand" aria-label="白话 AI 小百科首页">
-        <span className="brand-mark">白</span>
-        <span><strong>白话 AI 小百科</strong><small>NO JARGON, JUST AI</small></span>
-      </Link>
-      <nav aria-label="主导航">
-        {navigation.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-      </nav>
-      <Link className="header-cta" href="/careers#quiz">测测适合岗位 →</Link>
-    </header>
-  );
-}
-
 export function SiteFooter() {
   return (
     <footer className="site-footer">
